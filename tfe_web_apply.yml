@@ -1,0 +1,35 @@
+
+trigger:
+  none
+  
+stages:   
+  - stage: Initialize_Apply
+    jobs:
+    - job: Apply
+      pool:
+        vmImage: ubuntu-latest
+      steps:    
+      
+      - task: TerraformInstaller@1
+        displayName: Install Tf on agent
+        inputs:
+          terraformVersion: 'latest'
+      
+      - task: TerraformTaskV4@4
+        displayName: Terraform_Init
+        inputs:
+          provider: 'azurerm'
+          command: 'init'
+          backendServiceArm: 'SamepleSPN'
+          backendAzureRmResourceGroupName: 'SamepleRG'
+          backendAzureRmStorageAccountName: 'SamepleSTG
+          backendAzureRmContainerName: 'SamepleCN'
+          backendAzureRmKey: 'Sameple.tfstate'
+      
+      - task: TerraformTaskV4@4
+        displayName: Terraform_Apply
+        inputs:
+          provider: 'azurerm'
+          command: 'apply'
+          environmentServiceNameAzureRM: 'SamepleSPN'
+  

@@ -1,0 +1,5 @@
+
+linuxappname = ["RohitWebapp01"]
+
+
+
